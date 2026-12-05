@@ -22,6 +22,8 @@ import (
 type Device struct {
 	config config
 
+	rehandshakeAt atomic.Int64 // unix ns of rehandshake's last start
+
 	state struct {
 		// state holds the device's state. It is accessed atomically.
 		// Use the device.deviceState method to read it.

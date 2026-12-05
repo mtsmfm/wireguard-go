@@ -161,12 +161,16 @@ func (device *Device) RoutineReceiveIncoming(maxBatchSize int, recv conn.Receive
 				value := device.indexTable.Lookup(receiver)
 				keypair := value.keypair
 				if keypair == nil {
+					if value.peer == nil {
+						device.rehandshake(nil, meta.Endpoint)
+					}
 					continue
 				}
 
 				// check keypair expiry
 
 				if keypair.created.Add(RejectAfterTime).Before(time.Now()) {
+					device.rehandshake(value.peer, meta.Endpoint)
 					continue
 				}
 
